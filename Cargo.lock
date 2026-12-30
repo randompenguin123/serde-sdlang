@@ -31,7 +31,7 @@ dependencies = [
 
 [[package]]
 name = "serde-sdlang"
-version = "0.1.1-pre.7"
+version = "0.1.1-pre.8"
 dependencies = [
  "serde",
 ]
