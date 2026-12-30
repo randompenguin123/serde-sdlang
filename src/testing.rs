@@ -1,3 +1,4 @@
+#[macro_pub::macro_pub(crate)]
 macro_rules! ensure {
     ($boolean:expr) => {
         if !$boolean {
@@ -6,6 +7,7 @@ macro_rules! ensure {
     };
 }
 
+#[macro_pub::macro_pub(crate)]
 macro_rules! assert {
     ($boolean:expr) => {
         if !$boolean {
@@ -14,10 +16,13 @@ macro_rules! assert {
     };
 }
 
+#[macro_pub::macro_pub(crate)]
 macro_rules! test {
-    { $($name:ident($($argument:pat)*) { $($body:tt)* })* } => {
+    { $($name:ident($($argument:tt)*) { $($body:tt)* })* } => {
         #[cfg(test)]
         mod test {
+            use super::*;
+
             $(
                 #[quickcheck_macros::quickcheck]
                 fn $name($($argument)*) -> bool {

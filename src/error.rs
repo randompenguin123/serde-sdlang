@@ -1,3 +1,4 @@
+use crate::testing;
 use core::fmt::{Display, Formatter, Result as FmtResult};
 use core::result::Result as ResultResult;
 use serde::ser::Error as SerError;
@@ -18,6 +19,14 @@ pub enum Error {
 
 impl Display for Error {
     fn fmt(&self, f: &mut Formatter) -> FmtResult {
+        testing::test! {
+            forwarding(message: String) {
+                let expected = message.clone();
+                let actual = Error::Message(message).to_string();
+                testing::assert!(expected == actual);
+            }
+        }
+
         match self {
             Self::Message(message) => write!(f, "{message}"),
         }
