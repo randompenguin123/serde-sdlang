@@ -1,3 +1,5 @@
+#![expect(unused_imports, unused_macros, reason = "False positives")]
+
 #[macro_pub::macro_pub(crate)]
 macro_rules! ensure {
     ($boolean:expr) => {
@@ -18,9 +20,9 @@ macro_rules! assert {
 
 #[macro_pub::macro_pub(crate)]
 macro_rules! test {
-    { $($name:ident($($argument:tt)*) { $($body:tt)* })* } => {
+    { [$module:ident] $($name:ident($($argument:tt)*) { $($body:tt)* })* } => {
         #[cfg(test)]
-        mod test {
+        mod $module {
             use super::*;
 
             $(

@@ -7,6 +7,7 @@ pub mod error;
 #[expect(unused, reason = "This crate is a work in progress")]
 /// Serialization utilities.
 pub mod ser;
+/// An internal module used for testing and fuzzing purposes.
 mod testing;
 
 // pub use de::{Serializer, from_str};

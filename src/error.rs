@@ -19,17 +19,18 @@ pub enum Error {
 
 impl Display for Error {
     fn fmt(&self, f: &mut Formatter) -> FmtResult {
-        testing::test! {
-            forwarding(message: String) {
-                let expected = message.clone();
-                let actual = Error::Message(message).to_string();
-                testing::assert!(expected == actual);
-            }
-        }
-
         match self {
             Self::Message(message) => write!(f, "{message}"),
         }
+    }
+}
+
+testing::test! {
+    [impl_display_for_error_fn_fmt]
+    forwarding(message: String) {
+        let expected = message.clone();
+        let actual = Error::Message(message).to_string();
+        testing::assert!(expected == actual);
     }
 }
 
