@@ -1,9 +1,7 @@
 //! This is `serde-sdlang`.
 
-#[expect(unused, reason = "This crate is a work in progress")]
 /// Deserialization utilities.
 pub mod de;
-#[expect(unused, reason = "This crate is a work in progress")]
 /// Errors.
 pub mod error;
 #[expect(unused, reason = "This crate is a work in progress")]
